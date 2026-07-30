@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Upload a file and inspect its metadata"
+  >
+
+  <title>File Metadata Microservice</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main>
+    <p class="eyebrow">freeCodeCamp API project</p>
+
+    <h1>File Metadata</h1>
+
+    <p class="description">
+      Upload a file to inspect its name, MIME type, and size in bytes.
+    </p>
+
+    <form
+      action="/api/fileanalyse"
+      method="post"
+      enctype="multipart/form-data"
+    >
+      <label for="inputfield">
+        Select a file
+      </label>
+
+      <input
+        id="inputfield"
+        name="upfile"
+        type="file"
+        required
+      >
+
+      <button type="submit">
+        Upload and analyse
+      </button>
+    </form>
+
+    <section>
+      <h2>API endpoint</h2>
+
+      <pre>POST /api/fileanalyse</pre>
+    </section>
+
+    <section>
+      <h2>Example response</h2>
+
+      <pre>{
+  "name": "example.pdf",
+  "type": "application/pdf",
+  "size": 124875
+}</pre>
+    </section>
+
+    <section class="notes">
+      <h2>Returned properties</h2>
+
+      <ul>
+        <li>
+          <strong>name:</strong>
+          original filename
+        </li>
+
+        <li>
+          <strong>type:</strong>
+          MIME type detected during upload
+        </li>
+
+        <li>
+          <strong>size:</strong>
+          file size in bytes
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
