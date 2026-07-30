@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>URL Shortener Microservice</title>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <main>
+    <p class="eyebrow">freeCodeCamp API project</p>
+
+    <h1>URL Shortener</h1>
+
+    <p class="description">
+      Enter a valid HTTP or HTTPS address to generate a shorter URL.
+    </p>
+
+    <form action="/api/shorturl" method="post">
+      <label for="url-input">
+        URL to shorten
+      </label>
+
+      <div class="form-row">
+        <input
+          id="url-input"
+          name="url"
+          type="url"
+          placeholder="https://www.freecodecamp.org"
+          required
+        >
+
+        <button type="submit">
+          Shorten URL
+        </button>
+      </div>
+    </form>
+
+    <section>
+      <h2>Example request</h2>
+
+      <pre>POST /api/shorturl
+url=https://www.freecodecamp.org</pre>
+    </section>
+
+    <section>
+      <h2>Example response</h2>
+
+      <pre>{
+  "original_url": "https://www.freecodecamp.org",
+  "short_url": 1
+}</pre>
+    </section>
+
+    <section>
+      <h2>Using the shortened URL</h2>
+
+      <pre>GET /api/shorturl/1</pre>
+    </section>
+  </main>
+</body>
+</html>
