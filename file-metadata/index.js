@@ -8,17 +8,13 @@ const path = require("path");
 const app = express();
 
 /*
- * memoryStorage mantiene temporaneamente il file in RAM.
- * Non è necessario salvarlo sul disco perché il progetto
- * deve restituire soltanto i metadati.
+ * Conserva temporaneamente il file in memoria.
  */
-const storage = multer.memoryStorage();
-
 const upload = multer({
-  storage
+  storage: multer.memoryStorage()
 });
 
-app.use(cors({ optionsSuccessStatus: 200 }));
+app.use(cors());
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (req, res) => {
@@ -26,44 +22,28 @@ app.get("/", (req, res) => {
 });
 
 /*
- * Il nome "upfile" deve corrispondere esattamente
- * all'attributo name dell'input HTML.
+ * freeCodeCamp invia il file usando il campo "upfile".
  */
-app.post("/api/fileanalyse", upload.single("upfile"), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({
-      error: "No file uploaded"
+app.post(
+  "/api/fileanalyse",
+  upload.single("upfile"),
+  (req, res) => {
+    if (!req.file) {
+      return res.json({
+        error: "No file uploaded"
+      });
+    }
+
+    return res.json({
+      name: req.file.originalname,
+      type: req.file.mimetype,
+      size: req.file.size
     });
   }
-
-  return res.json({
-    name: req.file.originalname,
-    type: req.file.mimetype,
-    size: req.file.size
-  });
-});
-
-/*
- * Gestione degli errori provenienti da Multer.
- */
-app.use((error, req, res, next) => {
-  if (error instanceof multer.MulterError) {
-    return res.status(400).json({
-      error: error.message
-    });
-  }
-
-  if (error) {
-    return res.status(500).json({
-      error: "File upload failed"
-    });
-  }
-
-  return next();
-});
+);
 
 const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
-  console.log(`File Metadata Microservice listening on port ${port}`);
+  console.log(`File Metadata Microservice running on port ${port}`);
 });
